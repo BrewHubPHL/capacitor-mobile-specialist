@@ -8,7 +8,8 @@ const NAME = 'capacitor-mobile-specialist';
 const REQUIRED = [
   'SKILL.md', 'README.md', 'AGENTS.md', 'anti-patterns.md',
   'patterns/capacitor-config.md', 'patterns/safe-areas-keyboard.md',
-  'patterns/push-notifications.md', 'patterns/deep-links-oauth.md',
+  'patterns/push-notifications.md', 'patterns/apns-token-auth-edge.md',
+  'patterns/deep-links-oauth.md',
   'patterns/nextjs-mobile-export.md', 'patterns/release-qa.md',
   'patterns/native-project-discipline.md',
   'examples/brew-hub-integration.md',

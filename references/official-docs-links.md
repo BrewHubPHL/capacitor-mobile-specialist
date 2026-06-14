@@ -1,6 +1,6 @@
 # Official Docs Links
 
-Curated index for Capacitor 8 + Next.js static export. Patterns carry BrewHub-specific decisions; use these for schema details, native setup, and store requirements.
+Curated index for Capacitor 8 + Next.js static export. The patterns carry opinionated production decisions; use these links for schema details, native setup, and store requirements.
 
 ## Config & workflow
 
@@ -62,7 +62,7 @@ Curated index for Capacitor 8 + Next.js static export. Patterns carry BrewHub-sp
 
 ## Ionic Framework (v8)
 
-BrewHub uses **Capacitor + Next.js**, not Ionic UI components. Ionic and Capacitor share the same parent (OutSystems); these links cover WebView behavior, debugging, store signing, and CSP that Capacitor docs omit. Skip Ionic component/theming/React integration guides unless the app adds `@ionic/*`.
+This skill assumes **Capacitor + Next.js**, not Ionic UI components. Ionic and Capacitor share the same parent (OutSystems); these links cover WebView behavior, debugging, store signing, and CSP that Capacitor docs omit. Skip Ionic component/theming/React integration guides unless the app adds `@ionic/*`.
 
 ### Core concepts
 

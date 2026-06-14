@@ -34,7 +34,8 @@ Guidance for **Capacitor 8** shells wrapping a **Next.js static export**. One Re
 |------|------|
 | Config, webDir, server.url | `patterns/capacitor-config.md` |
 | Safe area, keyboard, scroll | `patterns/safe-areas-keyboard.md` |
-| Push (APNs/FCM) | `patterns/push-notifications.md` |
+| Push (APNs/FCM) — device side | `patterns/push-notifications.md` |
+| Sending APNs from an edge runtime | `patterns/apns-token-auth-edge.md` |
 | Deep links + OAuth | `patterns/deep-links-oauth.md` |
 | Next.js mobile build | `patterns/nextjs-mobile-export.md` |
 | TestFlight / Play release | `patterns/release-qa.md` |
