@@ -43,6 +43,19 @@ Attach listeners **before** `register()` or the first token event is lost.
 
 `google-services.json`; notification channels for Android 8+.
 
+## Sending push from the server
+
+The device registration above is only half the loop — something has to *send*. If your
+sender runs on a **serverless edge runtime** (Cloudflare Workers and similar), the naive
+`fetch()` to APNs fails (APNs is HTTP/2-only; Node-style cert auth isn't available in the
+isolate). Use **token-based ES256 auth signed with WebCrypto** — full receipt, working
+code, and how to smoke-test without a device in
+[apns-token-auth-edge.md](apns-token-auth-edge.md).
+
+For FCM (Android), send via the FCM v1 HTTP API with an OAuth2 access token minted from a
+service account — also doable from the edge with WebCrypto-signed JWTs.
+
 ## References
 
 - [Capacitor Push Notifications](https://capacitorjs.com/docs/apis/push-notifications)
+- [Token-auth APNs from an edge runtime](apns-token-auth-edge.md)
