@@ -18,7 +18,10 @@ PushNotifications.addListener('registration', async ({ value }) => {
     p_platform: Capacitor.getPlatform(),
   });
 });
-await PushNotifications.checkPermissions();
+let perm = await PushNotifications.checkPermissions();
+if (perm.receive === 'prompt' || perm.receive === 'prompt-with-rationale') {
+  perm = await PushNotifications.requestPermissions();
+}
 if (perm.receive === 'granted') await PushNotifications.register();
 ```
 

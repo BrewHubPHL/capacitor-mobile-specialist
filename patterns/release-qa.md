@@ -16,10 +16,12 @@
 ## iOS TestFlight
 
 ```bash
-npm run build:mobile
-doppler run -- npx cap sync ios
+doppler run -- npm run cap:sync   # build:mobile + npx cap sync, all under Doppler
 # Xcode: Archive → Distribute → TestFlight
 ```
+
+Run the **build** under Doppler too, not just the sync — `NEXT_PUBLIC_*` values are baked into
+the static export at build time, so a `build:mobile` outside `doppler run` ships without them.
 
 Verify on device: sign-in, push permission, safe-area on notched phone, keyboard over chat input.
 
@@ -39,7 +41,7 @@ Verify on device: sign-in, push permission, safe-area on notched phone, keyboard
 ## Android
 
 ```bash
-doppler run -- npx cap sync android
+doppler run -- npm run cap:sync
 # Android Studio: Build → Generate Signed Bundle
 ```
 
@@ -47,12 +49,23 @@ Test gesture nav, notification channels, back button behavior.
 
 ## Patches
 
-`patch-package` for community plugin fixes — document in README; re-apply after `npm install`.
+Plugin code under `node_modules` needs a fix (e.g. a Gradle classpath pin in each plugin's own
+`buildscript {}`)? Prefer a **postinstall script** that edits whatever version is installed
+over version-locked `patch-package` files, which warn or fail on every plugin bump. Make it
+idempotent, skip plugins that are not installed, and **fail the install** when the expected
+anchor (e.g. `buildscript {`) is missing — silently dropping a security pin is worse than a
+loud install. Pin the script's plugin list against `package.json` in a test so a new plugin
+cannot be missed. `patch-package` is still fine for a one-off source fix to a single plugin;
+document it and expect to re-roll it on upgrade.
 
 ## Store review notes
 
-- **Sign in with Apple is required** if you offer any third-party social login
-  (Google/Facebook) — Apple rejects apps that omit it (Guideline 4.8).
+- **Guideline 4.8 (Login Services):** if a third-party or social login (Google, Facebook, …)
+  sets up or signs in the user's primary account, also offer an equivalent login service that
+  limits data to name + email, lets the user keep their email private, and does not collect
+  app interactions for advertising without consent. Sign in with Apple qualifies; it is not the only option. Exemptions exist (own account
+  system only, education/enterprise accounts, government eID, clients for a specific
+  third-party service) — check the current guideline text.
 - Privacy nutrition labels (App Store) and Data Safety form (Play) must declare data
   collected via the WebView **and** the push token / device id.
 - A WebView that's "just a website" gets rejected (Guideline 4.2) — make sure native

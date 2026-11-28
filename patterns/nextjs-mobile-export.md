@@ -13,13 +13,19 @@ Mobile bundle needs compile-time gates:
 
 Output directory must match `webDir` (typically `out` with `output: 'export'` or OpenNext static path your adapter documents).
 
+That one-liner only works for an app with **no route handlers**. `output: 'export'` fails the
+build on any `route.ts` that is dynamic (force-dynamic, dynamic APIs, catch-all without
+`generateStaticParams`). An app that also serves its API from Next.js needs a build script that
+moves those handlers out of the way for the export and restores them afterwards — the native
+shell calls the deployed API over HTTPS, so it never needs them.
+
 ## Dynamic imports
 
 ```typescript
 async function openNativeAppleSignIn() {
   if (!Capacitor.isNativePlatform()) return;
-  const { SignInWithApple } = await import('@capacitor-community/apple-sign-in');
-  // ...
+  const { SocialLogin } = await import('@capgo/capacitor-social-login');
+  // ... SocialLogin.login({ provider: 'apple', ... }) — see deep-links-oauth.md
 }
 ```
 
