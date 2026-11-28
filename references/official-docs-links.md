@@ -38,8 +38,8 @@ Curated index for Capacitor 8 + Next.js static export. The patterns carry opinio
 - [App](https://capacitorjs.com/docs/apis/app) — `appUrlOpen`, `getLaunchUrl`, back button
 - [Push Notifications](https://capacitorjs.com/docs/apis/push-notifications) — registration, listeners, presentation options
 - [Keyboard](https://capacitorjs.com/docs/apis/keyboard) — resize mode, show/hide events
-- [System Bars](https://capacitorjs.com/docs/apis/system-bars) — Cap 8 safe-area CSS vars (`--safe-area-inset-*`), status bar style
-- [Status Bar](https://capacitorjs.com/docs/apis/status-bar) — legacy status bar overlay (prefer System Bars on Cap 8)
+- [System Bars](https://capacitorjs.com/docs/apis/system-bars) — bundled with `@capacitor/core` in Cap 8; edge-to-edge style/visibility; Android `insetsHandling` (default `css` also injects `--safe-area-inset-*`). No `setOverlaysWebView()` / `setBackgroundColor()`
+- [Status Bar](https://capacitorjs.com/docs/apis/status-bar) — the "legacy functionality" plugin; still the one to use when you need `overlaysWebView` or a background colour (see `safe-areas-keyboard.md`)
 - [Splash Screen](https://capacitorjs.com/docs/apis/splash-screen) — programmatic show/hide after assets generation
 
 ## Upgrades
@@ -49,8 +49,13 @@ Curated index for Capacitor 8 + Next.js static export. The patterns carry opinio
 
 ## Community plugins
 
-- [Apple Sign-In](https://github.com/capacitor-community/apple-sign-in)
-- [Google Auth](https://github.com/CodetrixStudio/CapacitorGoogleAuth)
+- [`@capgo/capacitor-social-login`](https://github.com/Cap-go/capacitor-social-login) — Apple + Google (and others) native sign-in; peer `@capacitor/core >=8`, ships `Package.swift`
+- [Social Login docs (Capgo)](https://capgo.app/docs/plugins/social-login/) — provider setup, `initialize()` options
+
+**Do not use on Capacitor 8 / SPM** (kept for reference only):
+
+- [Apple Sign-In (`@capacitor-community/apple-sign-in`)](https://github.com/capacitor-community/apple-sign-in) — `Package.swift` pins `capacitor-swift-pm` below 8; conflicts with Cap 8 SPM resolution
+- [Google Auth (`@codetrix-studio/capacitor-google-auth`)](https://github.com/CodetrixStudio/CapacitorGoogleAuth) — unmaintained (last publish 2024, peer Cap ^6), CocoaPods only
 
 ## Auth
 
